@@ -53,6 +53,9 @@ jobs:
       - name: Check localization
         run: npm run check:i18n
 
+      - name: Build frontend
+        run: npm run build
+
       - name: Run Rust tests
         run: cargo test --manifest-path src-tauri/Cargo.toml --locked
 
