@@ -1,0 +1,36 @@
+[package]
+name = "advanced-file-search"
+version = "0.1.0"
+description = "Advanced File Search for Windows"
+authors = ["Advanced File Search"]
+edition = "2021"
+
+[lib]
+name = "advanced_file_search_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+walkdir = "2"
+regex = "1"
+notify = "7"
+chrono = { version = "0.4", features = ["serde", "clock"] }
+anyhow = "1"
+parking_lot = "0.12"
+open = "5"
+calamine = "0.26"
+lopdf = "0.34"
+quick-xml = "0.37"
+chardetng = "0.1"
+zip = "=2.1.6"
+windows = { version = "0.58", features = ["Win32_Foundation", "Win32_System_Registry"] }
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

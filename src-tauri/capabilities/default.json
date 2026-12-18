@@ -1,0 +1,14 @@
+{
+  "identifier": "main-capability",
+  "description": "Main capability for Advanced File Search",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-hide",
+    "core:window:allow-show",
+    "core:window:allow-set-focus",
+    "core:tray:default",
+    "dialog:default",
+    "dialog:allow-open"
+  ]
+}
