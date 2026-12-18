@@ -18,7 +18,15 @@ if (Test-Path $portable) {
 }
 
 $lines = Get-ChildItem $release -File | Where-Object { $_.Extension -in ".msi", ".exe" } | Sort-Object Name | ForEach-Object {
-    $hash = (Get-FileHash -Algorithm SHA256 -Path $_.FullName).Hash.ToLower()
+    $stream = [System.IO.File]::OpenRead($_.FullName)
+    try {
+        $sha = [System.Security.Cryptography.SHA256]::Create()
+        $hashBytes = $sha.ComputeHash($stream)
+    } finally {
+        $stream.Dispose()
+        if ($sha) { $sha.Dispose() }
+    }
+    $hash = ([System.BitConverter]::ToString($hashBytes) -replace '-', '').ToLowerInvariant()
     "$hash  $($_.Name)"
 }
 $lines | Set-Content -Path (Join-Path $release "SHA256SUMS.txt") -Encoding ASCII

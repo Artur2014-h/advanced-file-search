@@ -25,6 +25,7 @@ cargo test --manifest-path src-tauri/Cargo.toml
 
 Что покрывают проверки:
 - `check:i18n` — паритет ключей RU/EN (227/227) и отсутствие mojibake в исходниках и документации;
+- `collect:release` — копирует установщики в `release/` и считает SHA-256 через .NET (`SHA256.Create`), без зависимости от `Get-FileHash` (работает и в Windows PowerShell 5.1, и в pwsh 7);
 - `npm run build` — TypeScript strict + Vite production-сборка;
 - `cargo check` — компиляция Rust backend (без предупреждений);
 - `cargo test` — 20 unit/интеграционных тестов: нормализация `Ё/Е` (2), исключения сканера (2), извлечение текста из фикстур и лимит символов (4), поиск FTS/live/instant, сниппеты, миграция старой схемы БД (1 + 11 = 12).
